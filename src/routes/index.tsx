@@ -70,13 +70,35 @@ function LandingPage() {
           <p className="mt-4 text-xs text-muted-foreground">Consulte no agendamento a lista atual de serviços e valores disponíveis.</p>
         </div>
       </section>
-      {gallery.length > 0 && <section className="border-t border-border px-6 py-20"><div className="mx-auto max-w-6xl">
-        <h2 className="font-display text-5xl">Estilo que fala por si.</h2>
-        <p className="mt-3 text-muted-foreground">Conheça alguns trabalhos da Black Style.</p>
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {gallery.map(photo=><figure key={photo.id} className="overflow-hidden rounded-xl border border-border bg-card"><img src={photoUrl(photo.image_path)} alt={photo.caption || "Trabalho da Black Style"} className="aspect-[4/5] w-full object-cover" loading="lazy"/>{photo.caption && <figcaption className="p-3 text-sm text-muted-foreground">{photo.caption}</figcaption>}</figure>)}
+      <section id="galeria" className="border-t border-border px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="font-display text-5xl">Estilo que fala por si.</h2>
+          <p className="mt-3 text-muted-foreground">Conheça os trabalhos da Black Style Hiran Barber.</p>
+          {photos.isError ? (
+            <p className="mt-8 rounded-xl border border-border bg-card p-6 text-muted-foreground" role="status">
+              Não foi possível carregar a galeria neste momento. Você pode agendar seu horário normalmente.
+            </p>
+          ) : gallery.length > 0 ? (
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              {gallery.map(photo => (
+                <figure key={photo.id} className="overflow-hidden rounded-xl border border-border bg-card">
+                  <img src={photoUrl(photo.image_path)} alt={photo.caption || "Trabalho da Black Style"} className="aspect-[4/5] w-full object-cover" loading="lazy" />
+                  {photo.caption && <figcaption className="p-3 text-sm text-muted-foreground">{photo.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          ) : (
+            <div className="mt-8 rounded-xl border border-border bg-card p-8 text-center sm:p-12" role="status">
+              <Scissors aria-hidden="true" className="mx-auto mb-4 size-8 text-primary" />
+              <p className="font-display text-2xl">Nossa galeria está sendo preparada.</p>
+              <p className="mx-auto mt-2 max-w-lg text-sm text-muted-foreground">
+                Em breve, fotos reais dos cortes e acabamentos da Black Style. Enquanto isso, reserve seu horário.
+              </p>
+              <Button asChild className="mt-6"><Link to="/auth">Agendar meu horário <ArrowRight className="ml-2 size-4" /></Link></Button>
+            </div>
+          )}
         </div>
-      </div></section>}
+      </section>
       <section className="border-t border-border px-6 py-20"><div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2">
         <div><h2 className="font-display text-5xl">Seu próximo corte já tem lugar.</h2><p className="mt-4 text-muted-foreground">Segunda a sábado, das 08h às 18h.</p><p className="mt-2 flex items-center gap-2 text-muted-foreground"><MapPin className="size-4 text-primary"/> Ao lado do Box 289</p></div>
         <div className="flex flex-col items-start justify-center gap-3"><Button asChild size="lg"><Link to="/auth">Reservar meu horário <ArrowRight className="ml-2 size-4"/></Link></Button><a className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary" href={contact} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-4"/> WhatsApp (81) 98660-7432</a><a className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary" href="https://www.instagram.com/hiranbs/" target="_blank" rel="noopener noreferrer"><Instagram className="size-4"/> @hiranbs</a></div>

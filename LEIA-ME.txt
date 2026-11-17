@@ -1,1 +1,14 @@
-V5 - Substitua os 4 arquivos nas mesmas pastas do GitHub. O favicon usa apenas a arte central da logo, sem os postes brancos laterais. Os titulos da home foram trocados de posicao/estilo. Nao altera Supabase.
+BLACK STYLE — CORRECAO V6 (GALERIA VISIVEL)
+
+1. No GitHub, substitua somente src/routes/index.tsx pelo arquivo deste ZIP.
+2. Commit na branch main. A Vercel publicara a alteracao.
+3. Entre com a conta founder do Hiran, abra Fotos do site e use Adicionar a galeria.
+4. As fotos reais aparecem na pagina publica automaticamente apos publicadas.
+
+IMPORTANTE: Esta correcao nao adiciona fotos ficticias; mostra o titulo e um estado vazio ate o primeiro upload.
+A aba Fotos do site depende do SQL_FOTOS_HOME_V1.sql ja executado no Supabase.
+Se a aba nao aparecer, confirme que os arquivos src/components/AppShell.tsx e src/routes/_authenticated/fotos-site.tsx da V5 foram enviados para o GitHub.
+
+CONSULTA PARA CHECAR O BANCO (SQL Editor):
+SELECT to_regclass('public.home_photos') AS tabela_fotos,
+       (SELECT COUNT(*) FROM storage.buckets WHERE id='black-style-home') AS bucket_criado;
