@@ -1,0 +1,1 @@
+V5 - Substitua os 4 arquivos nas mesmas pastas do GitHub. O favicon usa apenas a arte central da logo, sem os postes brancos laterais. Os titulos da home foram trocados de posicao/estilo. Nao altera Supabase.

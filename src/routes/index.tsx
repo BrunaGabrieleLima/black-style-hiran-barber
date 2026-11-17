@@ -49,8 +49,8 @@ function LandingPage() {
           <div className="max-w-3xl">
             <img src="/black-style-logo.jpg" alt="Logo Black Style Hiran Barber" className="mb-7 size-44 rounded-full border-2 border-primary/60 object-cover shadow-2xl sm:size-56" />
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary sm:text-sm">Segunda a sábado • 08h às 18h</p>
-            <h1 className="mt-4 font-display text-6xl leading-[0.95] text-gold-brown sm:text-7xl lg:text-8xl">Seu estilo começa aqui.</h1>
-            <p className="mt-4 font-display text-3xl tracking-wide sm:text-4xl">BLACK STYLE HIRAN BARBER</p>
+            <h1 className="mt-4 font-display text-6xl leading-[0.95] text-gold-brown sm:text-7xl lg:text-8xl">BLACK STYLE HIRAN BARBER</h1>
+            <p className="mt-4 font-display text-3xl tracking-wide sm:text-4xl">Seu estilo começa aqui.</p>
             <p className="mt-5 max-w-xl text-lg text-muted-foreground">Mais que um corte, uma experiência de cuidado, estilo e confiança. Escolha seu serviço e reserve seu horário.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg"><Link to="/auth"><CalendarDays className="mr-2 size-5"/>Agendar meu horário <ArrowRight className="ml-2 size-4"/></Link></Button>
