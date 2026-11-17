@@ -8,12 +8,12 @@ import type { ReactNode } from "react";
 import { BookingBell } from "@/components/BookingBell";
 
 const NAV: { to: string; label: string; roles: string[] }[] = [
-  { to: "/agendar", label: "Agendar", roles: ["client", "founder", "barber"] },
+  { to: "/dashboard", label: "Dashboard", roles: ["founder"] },
   { to: "/barbeiro", label: "Caixa do barbeiro", roles: ["barber", "founder"] },
   { to: "/lembretes", label: "Lembretes", roles: ["barber", "founder"] },
-  { to: "/dashboard", label: "Dashboard", roles: ["founder"] },
   { to: "/cadastros", label: "Cadastros", roles: ["founder"] },
   { to: "/fotos-site", label: "Fotos do site", roles: ["founder"] },
+  { to: "/agendar", label: "Agendar", roles: ["client", "founder", "barber"] },
 ];
 
 export function AppShell({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {

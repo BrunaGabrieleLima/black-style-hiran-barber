@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { useRole } from "@/hooks/useAuth";
 import { useEffect, useState } from "react";
 import { Scissors } from "lucide-react";
 import { toast } from "sonner";
@@ -37,16 +38,14 @@ function AuthPage() {
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [role, setRole] = useState("client");
+  const { user, role: accessRole, loading: roleLoading } = useRole();
 
+  // Direciona ao painel correto depois da autenticacao e da leitura da permissao.
+  // A role vem de user_roles, nao do formulario publico de cadastro.
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session) navigate({ to: "/agendar", replace: true });
-    });
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
-      if (session) navigate({ to: "/agendar", replace: true });
-    });
-    return () => sub.subscription.unsubscribe();
-  }, [navigate]);
+    if (roleLoading || !user || !accessRole) return;
+    navigate({ to: accessRole === "founder" ? "/dashboard" : accessRole === "barber" ? "/barbeiro" : "/agendar", replace: true });
+  }, [navigate, user, accessRole, roleLoading]);
 
   async function handleSignIn(e: React.FormEvent) {
     e.preventDefault();
