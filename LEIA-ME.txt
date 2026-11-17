@@ -1,7 +1,5 @@
-BLACK STYLE HIRAN BARBER - V9
+BLACK STYLE HIRAN BARBER - V10
 
-Atualizacao pontual: os dois enderecos agora sao botoes evidentes, com icone, contorno dourado e texto "Como chegar - Abrir no Google Maps".
+Remove somente as bordas, fundos e espacamentos de card nos dois links de localizacao. Preserva textos, fontes, cores, icone do pin e seta junto ao texto "Abrir no Google Maps".
 
-O link ja esta configurado: https://maps.app.goo.gl/NvtwG2oHXmAigNEFA
-
-Instalacao: substitua somente src/routes/index.tsx no GitHub, preserve as pastas e faca Commit changes. Confirme o deploy Ready na Vercel. Nao requer SQL.
+Instalacao: substituir somente src/routes/index.tsx no GitHub e confirmar o commit. Vercel redeploy automatico. Sem alteracao no Supabase.
