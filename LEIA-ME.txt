@@ -1,11 +1,7 @@
-BLACK STYLE HIRAN BARBER - ATUALIZACAO V8
+BLACK STYLE HIRAN BARBER - V9
 
-O link definitivo do Google Maps foi aplicado aos dois enderecos clicaveis da pagina inicial.
+Atualizacao pontual: os dois enderecos agora sao botoes evidentes, com icone, contorno dourado e texto "Como chegar - Abrir no Google Maps".
 
-1. Extraia o ZIP.
-2. Substitua somente src/routes/index.tsx no repositorio GitHub.
-3. Faca Commit changes na branch main.
-4. Confira o novo deploy na Vercel.
+O link ja esta configurado: https://maps.app.goo.gl/NvtwG2oHXmAigNEFA
 
-Nao precisa alterar Supabase.
-Link: https://maps.app.goo.gl/NvtwG2oHXmAigNEFA
+Instalacao: substitua somente src/routes/index.tsx no GitHub, preserve as pastas e faca Commit changes. Confirme o deploy Ready na Vercel. Nao requer SQL.
