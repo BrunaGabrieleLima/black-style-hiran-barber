@@ -1,14 +1,11 @@
-BLACK STYLE — CORRECAO V6 (GALERIA VISIVEL)
+BLACK STYLE HIRAN BARBER - ATUALIZACAO V8
 
-1. No GitHub, substitua somente src/routes/index.tsx pelo arquivo deste ZIP.
-2. Commit na branch main. A Vercel publicara a alteracao.
-3. Entre com a conta founder do Hiran, abra Fotos do site e use Adicionar a galeria.
-4. As fotos reais aparecem na pagina publica automaticamente apos publicadas.
+O link definitivo do Google Maps foi aplicado aos dois enderecos clicaveis da pagina inicial.
 
-IMPORTANTE: Esta correcao nao adiciona fotos ficticias; mostra o titulo e um estado vazio ate o primeiro upload.
-A aba Fotos do site depende do SQL_FOTOS_HOME_V1.sql ja executado no Supabase.
-Se a aba nao aparecer, confirme que os arquivos src/components/AppShell.tsx e src/routes/_authenticated/fotos-site.tsx da V5 foram enviados para o GitHub.
+1. Extraia o ZIP.
+2. Substitua somente src/routes/index.tsx no repositorio GitHub.
+3. Faca Commit changes na branch main.
+4. Confira o novo deploy na Vercel.
 
-CONSULTA PARA CHECAR O BANCO (SQL Editor):
-SELECT to_regclass('public.home_photos') AS tabela_fotos,
-       (SELECT COUNT(*) FROM storage.buckets WHERE id='black-style-home') AS bucket_criado;
+Nao precisa alterar Supabase.
+Link: https://maps.app.goo.gl/NvtwG2oHXmAigNEFA

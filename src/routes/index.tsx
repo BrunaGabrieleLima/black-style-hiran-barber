@@ -31,6 +31,9 @@ function LandingPage() {
   const hero = photos.data?.find(p => p.kind === "hero");
   const gallery = photos.data?.filter(p => p.kind === "gallery") ?? [];
   const contact = "https://wa.me/5581986607432";
+  const locationAddress = "Feira Nova de Afogados, ao lado do Box 289";
+  // Link oficial compartilhado pela barbearia.
+  const googleMapsUrl = "https://maps.app.goo.gl/NvtwG2oHXmAigNEFA";
   return (
     <main className="min-h-screen bg-background text-foreground">
       <header className="absolute inset-x-0 top-0 z-20 mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
@@ -49,6 +52,10 @@ function LandingPage() {
           <div className="max-w-3xl">
             <img src="/black-style-logo.jpg" alt="Logo Black Style Hiran Barber" className="mb-7 size-44 rounded-full border-2 border-primary/60 object-cover shadow-2xl sm:size-56" />
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary sm:text-sm">Segunda a sábado • 08h às 18h</p>
+            <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`Ver localização no Google Maps: ${locationAddress}`} className="mt-3 inline-flex items-center gap-2 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+              <MapPin aria-hidden="true" className="size-4 shrink-0 text-primary" />
+              <span>{locationAddress}</span>
+            </a>
             <h1 className="mt-4 font-display text-6xl leading-[0.95] text-gold-brown sm:text-7xl lg:text-8xl">BLACK STYLE HIRAN BARBER</h1>
             <p className="mt-4 font-display text-3xl tracking-wide sm:text-4xl">Seu estilo começa aqui.</p>
             <p className="mt-5 max-w-xl text-lg text-muted-foreground">Mais que um corte, uma experiência de cuidado, estilo e confiança. Escolha seu serviço e reserve seu horário.</p>
@@ -100,7 +107,7 @@ function LandingPage() {
         </div>
       </section>
       <section className="border-t border-border px-6 py-20"><div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2">
-        <div><h2 className="font-display text-5xl">Seu próximo corte já tem lugar.</h2><p className="mt-4 text-muted-foreground">Segunda a sábado, das 08h às 18h.</p><p className="mt-2 flex items-center gap-2 text-muted-foreground"><MapPin className="size-4 text-primary"/> Ao lado do Box 289</p></div>
+        <div><h2 className="font-display text-5xl">Seu próximo corte já tem lugar.</h2><p className="mt-4 text-muted-foreground">Segunda a sábado, das 08h às 18h.</p><a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`Ver localização no Google Maps: ${locationAddress}`} className="mt-2 inline-flex items-center gap-2 text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"><MapPin aria-hidden="true" className="size-4 shrink-0 text-primary"/><span>{locationAddress}</span></a></div>
         <div className="flex flex-col items-start justify-center gap-3"><Button asChild size="lg"><Link to="/auth">Reservar meu horário <ArrowRight className="ml-2 size-4"/></Link></Button><a className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary" href={contact} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-4"/> WhatsApp (81) 98660-7432</a><a className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary" href="https://www.instagram.com/hiranbs/" target="_blank" rel="noopener noreferrer"><Instagram className="size-4"/> @hiranbs</a></div>
       </div></section>
       <footer className="border-t border-border px-6 py-7 text-center text-sm text-muted-foreground">© {new Date().getFullYear()} Black Style Hiran Barber • <Link to="/auth" className="hover:text-primary">Acesso administrativo</Link></footer>
