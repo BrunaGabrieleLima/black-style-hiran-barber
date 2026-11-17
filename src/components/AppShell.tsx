@@ -13,6 +13,7 @@ const NAV: { to: string; label: string; roles: string[] }[] = [
   { to: "/lembretes", label: "Lembretes", roles: ["barber", "founder"] },
   { to: "/dashboard", label: "Dashboard", roles: ["founder"] },
   { to: "/cadastros", label: "Cadastros", roles: ["founder"] },
+  { to: "/fotos-site", label: "Fotos do site", roles: ["founder"] },
 ];
 
 export function AppShell({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {

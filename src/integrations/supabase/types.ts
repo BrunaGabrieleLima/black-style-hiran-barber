@@ -14,6 +14,12 @@ export type Database = {
   }
   public: {
     Tables: {
+      home_photos: {
+        Row: { id: string; kind: "hero" | "gallery"; image_path: string; caption: string; sort_order: number; published: boolean; created_at: string }
+        Insert: { id?: string; kind: "hero" | "gallery"; image_path: string; caption?: string; sort_order?: number; published?: boolean; created_at?: string }
+        Update: { id?: string; kind?: "hero" | "gallery"; image_path?: string; caption?: string; sort_order?: number; published?: boolean; created_at?: string }
+        Relationships: []
+      }
       appointments: {
         Row: {
           barber_id: string
