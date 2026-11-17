@@ -59,11 +59,11 @@ export function reminderMessage(params: {
   startsAt: string;
   kind: "24h" | "1h";
 }): string {
-  const when = formatDateTime(params.startsAt);
-  const hora = new Date(params.startsAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-  const nome = params.clientName?.trim() || "tudo bem";
-  if (params.kind === "1h") {
-    return `Olá, ${nome}! Passando para lembrar: seu horário na Black Style Hiran Barber é hoje às ${hora} com ${params.barberName} (${params.serviceName}). Te esperamos!`;
-  }
-  return `Olá, ${nome}! Lembrete do seu agendamento na Black Style Hiran Barber: ${when} com ${params.barberName} (${params.serviceName}). Se precisar remarcar, é só responder por aqui.`;
+  const firstName = params.clientName?.trim().split(/\s+/)[0] || "cliente";
+  const date = new Date(params.startsAt);
+  const day = date.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+  const time = date.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+
+  // O mesmo texto aprovado e usado nos lembretes de 24h e 1h.
+  return `Olá, ${firstName}! 💈\n\nPassando para lembrar do seu agendamento na *Black Style Hiran Barber*:\n\n📅 *Data:* ${day}\n🕙 *Horário:* ${time}\n✂️ *Barbeiro:* ${params.barberName}\n💈 *Serviço:* ${params.serviceName}\n\nSeu horário está reservado! Aguardamos você para cuidar do seu estilo. Até lá! ✨`;
 }
